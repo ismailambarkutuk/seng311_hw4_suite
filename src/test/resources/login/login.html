@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Login Page</title>
+</head>
+<body>
+<h2>Simple Login</h2>
+
+<form id="loginForm" onsubmit="return doLogin();">
+    <label for="username">Username:</label>
+    <input id="username" type="text"><br><br>
+
+    <label for="password">Password:</label>
+    <input id="password" type="password"><br><br>
+
+    <button id="loginButton" type="submit">Login</button>
+</form>
+
+<p id="errorMessage" style="color: red; display: none;">
+    Invalid username or password!
+</p>
+
+<script>
+    function doLogin() {
+        const u = document.getElementById("username").value;
+        const p = document.getElementById("password").value;
+
+        // Doğru kombinasyon: admin / 1234
+        if (u === "admin" && p === "1234") {
+            window.location.href = "welcome.html";
+        } else {
+            document.getElementById("errorMessage").style.display = "block";
+        }
+        return false; // sayfanın submit ile yenilenmesini engelle
+    }
+</script>
+
+</body>
+</html>
